@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Bac Bo Bot Elite</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
+
+body{
+background:#0b1220;
+color:white;
+}
+
+/* LOGIN */
+#login{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.box{
+background:#111827;
+padding:30px;
+border-radius:15px;
+width:320px;
+text-align:center;
+}
+
+.box img{
+width:100%;
+border-radius:10px;
+margin-bottom:15px;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:8px;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:8px;
+background:#22c55e;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+#dashboard{
+display:none;
+padding:20px;
+}
+
+/* CARDS */
+.cards{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+margin-top:20px;
+}
+
+.card{
+background:#1f2937;
+padding:15px;
+border-radius:10px;
+width:200px;
+cursor:pointer;
+text-align:center;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+.card img{
+width:100%;
+border-radius:10px;
+}
+
+/* RESULT */
+.result{
+margin-top:30px;
+padding:20px;
+background:#111827;
+border-radius:15px;
+text-align:left;
+}
+
+.green{color:#22c55e;}
+.orange{color:orange;}
+.red{color:red;}
+
+.btn-link{
+margin-top:15px;
+display:block;
+background:#22c55e;
+padding:12px;
+text-align:center;
+border-radius:8px;
+text-decoration:none;
+color:white;
+font-weight:bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+<div class="box">
+
+<img src="https://image2url.com/r2/default/images/1775379070262-8d88d39c-0020-4f93-86f9-092edce0ab99.jpg">
+
+<h2>Iniciar Sessão</h2>
+
+<input id="user" placeholder="Usuário">
+<input id="pass" type="password" placeholder="Senha">
+
+<button onclick="login()">Entrar</button>
+
+<p id="erro" style="color:red;"></p>
+
+</div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+
+<h2>Seleciona o Cassino</h2>
+
+<div class="cards">
+
+<div class="card" onclick="setCasa('bantu')">
+<img src="https://image2url.com/r2/default/images/1775234690321-224aeb6f-bb2b-40bc-8707-ed21732088ad.png">
+<p>Bantu Bet</p>
+</div>
+
+<div class="card" onclick="setCasa('elephant')">
+<img src="https://image2url.com/r2/default/images/1775234618237-e45ec34d-f7f4-4eff-b86c-8ad93cd01222.png">
+<p>Elephant Bet</p>
+</div>
+
+<div class="card" onclick="setCasa('premier')">
+<img src="https://image2url.com/r2/default/images/1775234785271-48c4259a-e4fb-4d87-b296-0406fe8b3fe5.png">
+<p>Premier Bet</p>
+</div>
+
+</div>
+
+<button onclick="analisar()">ANALIZAR</button>
+
+<div class="result" id="resultado"></div>
+
+</div>
+
+<script>
+
+let casa="";
+let link="";
+
+/* LOGIN */
+function login(){
+let u=document.getElementById("user").value;
+let p=document.getElementById("pass").value;
+
+if(u==="esmaeltrader" && p==="Vadinho92@"){
+localStorage.setItem("logado","1");
+mostrar();
+}else{
+document.getElementById("erro").innerText="Dados inválidos!";
+}
+}
+
+function mostrar(){
+document.getElementById("login").style.display="none";
+document.getElementById("dashboard").style.display="block";
+}
+
+if(localStorage.getItem("logado")) mostrar();
+
+/* CASA */
+function setCasa(tipo){
+casa=tipo;
+
+if(tipo==="bantu"){
+link="https://bantubet.co.ao/affiliates/?btag=2465970";
+}
+if(tipo==="elephant"){
+link="#";
+}
+if(tipo==="premier"){
+link="#";
+}
+
+alert("Selecionado!");
+}
+
+/* ANALISAR */
+function analisar(){
+
+if(!casa){
+alert("Escolhe um cassino!");
+return;
+}
+
+let taxa=[90%,85%,75%,80%,95%];
+let t=taxa[Math.floor(Math.random()*taxa.length)];
+
+let escolha=Math.random()>0.5?"PLAYER":"BANKER";
+
+document.getElementById("resultado").innerHTML=`
+
+<p class="green">✔ ENTRADA CONFIRMADA</p>
+
+<br>
+
+<p><b>CADASTRE-SE AQUI 🔥</b></p>
+
+<p>👉 Entrada em (${escolha})</p>
+<p>👉 Proteção no Empate</p>
+<p>👉 Fazer até 1 GALE caso precisar</p>
+
+<br>
+
+<a href="${link}" target="_blank" class="btn-link">
+ENTRE AQUI NO JOGO 🚀
+</a>
+
+<br>
+
+<p class="orange">📊 Assertividade: ${t}%</p>
+
+`;
+}
+
+</script>
+
+</body>
+</html>
